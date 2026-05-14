@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_block %}
+<link rel="stylesheet" href="{% static 'css/lab-thuc-hanh.css' %}">
+
+<main class="lab-page">
+  <section class="lab-hero">
+    <div class="lab-hero__content">
+      <span class="lab-eyebrow">Store Project • Web Lab</span>
+      <h1>Bài tập thực hành</h1>
+      <p>Tổng hợp Lab 01 đến Lab 08 từ DH52300896, đặt gọn trong giao diện store với bố cục card, tìm kiếm nhanh và trang xem chi tiết riêng.</p>
+      <div class="lab-hero__actions">
+        <a href="#lab-grid" class="lab-btn lab-btn--primary">Xem danh sách lab</a>
+        <span class="lab-hero__meta">08 lab • mở trực tiếp trên website</span>
+      </div>
+    </div>
+    <div class="lab-hero__panel" aria-hidden="true">
+      <div class="lab-orbit lab-orbit--one"></div>
+      <div class="lab-orbit lab-orbit--two"></div>
+      <div class="lab-code-card">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="lab-toolbar" aria-label="Bộ lọc lab">
+    <div>
+      <h2>Danh sách bài lab</h2>
+      <p>Chọn lab để xem nhanh từng bài trong khung store.</p>
+    </div>
+    <label class="lab-search">
+      <span>Tìm lab</span>
+      <input id="labSearch" type="search" placeholder="Nhập HTML, CSS, JS...">
+    </label>
+  </section>
+
+  <section id="lab-grid" class="lab-grid">
+    {% for lab in labs %}
+    <article class="lab-card" data-lab-card data-keywords="{{ lab.title }} {{ lab.subtitle }} {% for ex in lab.exercises %}{{ ex.label }} {% endfor %}">
+      <div class="lab-card__top">
+        <div class="lab-card__icon lab-card__icon--{{ lab.tone }}">{{ lab.icon }}</div>
+        <div>
+          <span class="lab-card__number">Lab {{ lab.no }}</span>
+          <h3>{{ lab.title }}</h3>
+        </div>
+      </div>
+      <p class="lab-card__desc">{{ lab.subtitle }}</p>
+
+      <ul class="lab-exercise-list">
+        {% for exercise in lab.exercises %}
+        <li><a href="{% url 'lab_detail' exercise.slug %}">{{ exercise.label }}</a></li>
+        {% endfor %}
+      </ul>
+
+      <div class="lab-card__footer">
+        <span>{{ lab.exercises|length }} bài</span>
+        <a class="lab-btn lab-btn--ghost" href="{% url 'lab_detail' lab.featured_slug %}">Xem chi tiết</a>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+  <p id="labEmpty" class="lab-empty" hidden>Không tìm thấy lab phù hợp.</p>
+</main>
+
+<script src="{% static 'js/lab-thuc-hanh.js' %}"></script>
+{% endblock %}

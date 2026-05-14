@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_block %}
+<link rel="stylesheet" href="{% static 'css/lab-thuc-hanh.css' %}">
+
+<main class="lab-detail-page">
+  <section class="lab-detail-header">
+    <div>
+      <a class="lab-back" href="{% url 'lab_thuc_hanh' %}">← Quay lại danh sách lab</a>
+      <span class="lab-eyebrow">Lab {{ lab.no }}</span>
+      <h1>{{ exercise.label }} • {{ lab.title }}</h1>
+      <p>{{ lab.subtitle }}</p>
+    </div>
+    <a class="lab-btn lab-btn--primary" href="{{ exercise_url }}" target="_blank" rel="noopener">Mở tab riêng</a>
+  </section>
+
+  <section class="lab-viewer-shell">
+    <div class="lab-viewer-toolbar">
+      <span>{{ exercise.label }}</span>
+      <span class="lab-viewer-path">{{ exercise.path }}</span>
+    </div>
+    <iframe class="lab-viewer" src="{{ exercise_url }}" title="{{ exercise.label }}"></iframe>
+  </section>
+</main>
+{% endblock %}

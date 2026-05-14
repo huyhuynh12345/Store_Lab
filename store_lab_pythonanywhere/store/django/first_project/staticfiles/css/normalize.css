@@ -1,0 +1,2 @@
+/* Minimal normalize replacement. Original file in the provided RAR was compressed and unavailable to the extractor. */
+*,*::before,*::after{box-sizing:border-box}html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}main{display:block}img,svg,video,canvas{max-width:100%;height:auto}button,input,select,textarea{font:inherit}a{background-color:transparent}table{border-collapse:collapse;border-spacing:0}
